@@ -1,17 +1,37 @@
-time,model_step,task,seed,score,finished,steps,end_reason,act_p50_ms,act_p95_ms,act_total_s,peak_N,gripper_closed_step,part_moved,video
-2026-11-28 20:00,xvla_fresh_w3@4000,bolt_and_nut_to_fixture,0,0.97,n,1200,failed,724.9,760.2,54.352,43,68,y,/data/evals/xvla_fresh_w3/004000__bolt_and_nut_to_fixture__0.videos/episode-1.mp4
-2026-11-28 20:00,xvla_fresh_w3@4000,bolt_and_nut_to_fixture,1,0.0,n,1200,failed,812.5,953.2,62.441,397,68,n,/data/evals/xvla_fresh_w3/004000__bolt_and_nut_to_fixture__1.videos/episode-1.mp4
-2026-11-28 20:00,xvla_fresh_w3@4000,bolt_and_nut_to_fixture,2,1.0,n,1200,failed,921.3,1013.1,69.533,52,68,y,/data/evals/xvla_fresh_w3/004000__bolt_and_nut_to_fixture__2.videos/episode-1.mp4
-2026-11-28 20:00,xvla_fresh_w3@4000,bolt_and_nut_to_fixture,3,0.0,n,1200,failed,846.8,878.3,63.877,99,68,n,/data/evals/xvla_fresh_w3/004000__bolt_and_nut_to_fixture__3.videos/episode-1.mp4
-2026-11-28 20:00,xvla_fresh_w3@4000,bolt_to_tray,0,0.0,n,1200,failed,836.3,890.8,62.946,218,84,n,/data/evals/xvla_fresh_w3/004000__bolt_to_tray__0.videos/episode-1.mp4
-2026-11-28 20:00,xvla_fresh_w3@4000,bolt_to_tray,1,93.15,y,341,success,862.4,898.6,18.971,413,111,y,/data/evals/xvla_fresh_w3/004000__bolt_to_tray__1.videos/episode-1.mp4
-2026-11-28 20:00,xvla_fresh_w3@4000,bolt_to_tray,2,0.0,n,1200,failed,986.1,1017.1,74.02,247,120,n,/data/evals/xvla_fresh_w3/004000__bolt_to_tray__2.videos/episode-1.mp4
-2026-11-28 20:00,xvla_fresh_w3@4000,bolt_to_tray,3,0.0,n,1200,failed,820.7,851.5,61.59,380,546,n,/data/evals/xvla_fresh_w3/004000__bolt_to_tray__3.videos/episode-1.mp4
-2026-11-28 20:00,xvla_mix3@6000,bolt_and_nut_to_fixture,0,0.17,n,1200,failed,999.1,1139.0,76.328,208,80,y,/data/evals/xvla_mix3/006000__bolt_and_nut_to_fixture__0.videos/episode-1.mp4
-2026-11-28 20:00,xvla_mix3@6000,bolt_and_nut_to_fixture,1,0.0,n,1200,failed,818.0,896.3,61.902,234,90,n,/data/evals/xvla_mix3/006000__bolt_and_nut_to_fixture__1.videos/episode-1.mp4
-2026-11-28 20:00,xvla_mix3@6000,bolt_and_nut_to_fixture,2,0.05,n,1200,failed,787.5,906.7,59.669,179,77,y,/data/evals/xvla_mix3/006000__bolt_and_nut_to_fixture__2.videos/episode-1.mp4
-2026-11-28 20:00,xvla_mix3@6000,bolt_and_nut_to_fixture,3,0.0,n,1200,failed,855.1,923.6,64.159,270,114,n,/data/evals/xvla_mix3/006000__bolt_and_nut_to_fixture__3.videos/episode-1.mp4
-2026-11-28 20:00,xvla_mix3@6000,bolt_to_tray,0,0.0,n,808,protective_stop,777.5,864.7,39.079,707,50,n,/data/evals/xvla_mix3/006000__bolt_to_tray__0.videos/episode-1.mp4
-2026-11-28 20:00,xvla_mix3@6000,bolt_to_tray,1,0.0,n,1200,failed,983.7,1048.5,74.04,303,261,n,/data/evals/xvla_mix3/006000__bolt_to_tray__1.videos/episode-1.mp4
-2026-11-28 20:00,xvla_mix3@6000,bolt_to_tray,2,102.86,y,174,success,742.9,941.7,8.515,269,75,y,/data/evals/xvla_mix3/006000__bolt_to_tray__2.videos/episode-1.mp4
-2026-11-28 20:00,xvla_mix3@6000,bolt_to_tray,3,0.0,n,211,protective_stop,760.8,826.4,10.611,782,78,n,/data/evals/xvla_mix3/006000__bolt_to_tray__3.videos/episode-1.mp4
+model_step,task,seed,score,finished,steps,end_reason,act_p50_ms,act_p95_ms,act_total_s,peak_N,gripper_closed_step,tcp_within_2cm_step,part_moved,video
+xvla_fresh_w3@4000,bolt_and_nut_to_fixture,0,0.97,n,1200,failed,724.9,760.2,54.352,43,68,,y,/data/evals/xvla_fresh_w3/004000__bolt_and_nut_to_fixture__0.videos/episode-1.mp4
+xvla_fresh_w3@4000,bolt_and_nut_to_fixture,1,0.0,n,1200,failed,812.5,953.2,62.441,397,68,,n,/data/evals/xvla_fresh_w3/004000__bolt_and_nut_to_fixture__1.videos/episode-1.mp4
+xvla_fresh_w3@4000,bolt_and_nut_to_fixture,2,1.0,n,1200,failed,921.3,1013.1,69.533,52,68,,y,/data/evals/xvla_fresh_w3/004000__bolt_and_nut_to_fixture__2.videos/episode-1.mp4
+xvla_fresh_w3@4000,bolt_and_nut_to_fixture,3,0.0,n,1200,failed,846.8,878.3,63.877,99,68,,n,/data/evals/xvla_fresh_w3/004000__bolt_and_nut_to_fixture__3.videos/episode-1.mp4
+xvla_fresh_w3@4000,bolt_to_tray,0,0.0,n,1200,failed,836.3,890.8,62.946,218,84,,n,/data/evals/xvla_fresh_w3/004000__bolt_to_tray__0.videos/episode-1.mp4
+xvla_fresh_w3@4000,bolt_to_tray,1,93.15,y,341,success,862.4,898.6,18.971,413,111,,y,/data/evals/xvla_fresh_w3/004000__bolt_to_tray__1.videos/episode-1.mp4
+xvla_fresh_w3@4000,bolt_to_tray,2,0.0,n,1200,failed,986.1,1017.1,74.02,247,120,,n,/data/evals/xvla_fresh_w3/004000__bolt_to_tray__2.videos/episode-1.mp4
+xvla_fresh_w3@4000,bolt_to_tray,3,0.0,n,1200,failed,820.7,851.5,61.59,380,546,,n,/data/evals/xvla_fresh_w3/004000__bolt_to_tray__3.videos/episode-1.mp4
+xvla_mix3@6000,bolt_and_nut_to_fixture,0,0.17,n,1200,failed,999.1,1139.0,76.328,208,80,,y,/data/evals/xvla_mix3/006000__bolt_and_nut_to_fixture__0.videos/episode-1.mp4
+xvla_mix3@6000,bolt_and_nut_to_fixture,1,0.0,n,1200,failed,818.0,896.3,61.902,234,90,,n,/data/evals/xvla_mix3/006000__bolt_and_nut_to_fixture__1.videos/episode-1.mp4
+xvla_mix3@6000,bolt_and_nut_to_fixture,2,0.05,n,1200,failed,787.5,906.7,59.669,179,77,,y,/data/evals/xvla_mix3/006000__bolt_and_nut_to_fixture__2.videos/episode-1.mp4
+xvla_mix3@6000,bolt_and_nut_to_fixture,3,0.0,n,1200,failed,855.1,923.6,64.159,270,114,,n,/data/evals/xvla_mix3/006000__bolt_and_nut_to_fixture__3.videos/episode-1.mp4
+xvla_mix3@6000,bolt_to_tray,0,0.0,n,808,protective_stop,777.5,864.7,39.079,707,50,,n,/data/evals/xvla_mix3/006000__bolt_to_tray__0.videos/episode-1.mp4
+xvla_mix3@6000,bolt_to_tray,1,0.0,n,1200,failed,983.7,1048.5,74.04,303,261,,n,/data/evals/xvla_mix3/006000__bolt_to_tray__1.videos/episode-1.mp4
+xvla_mix3@6000,bolt_to_tray,2,102.86,y,174,success,742.9,941.7,8.515,269,75,,y,/data/evals/xvla_mix3/006000__bolt_to_tray__2.videos/episode-1.mp4
+xvla_mix3@6000,bolt_to_tray,3,0.0,n,211,protective_stop,760.8,826.4,10.611,782,78,,n,/data/evals/xvla_mix3/006000__bolt_to_tray__3.videos/episode-1.mp4
+xvla_fresh_w3@004000,bolt_and_nut_to_fixture,1,0.0,n,1200,failed,812.5,953.2,62.441,397,68,69,y,/data/evals/xvla_fresh_w3/004000__bolt_and_nut_to_fixture__1.videos/episode-1.mp4
+xvla_fresh_w3@004000,bolt_and_nut_to_fixture,2,1.0,n,1200,failed,921.3,1013.1,69.533,52,68,,y,/data/evals/xvla_fresh_w3/004000__bolt_and_nut_to_fixture__2.videos/episode-1.mp4
+xvla_fresh_w3@004000,bolt_and_nut_to_fixture,3,0.0,n,1200,failed,846.8,878.3,63.877,99,68,,y,/data/evals/xvla_fresh_w3/004000__bolt_and_nut_to_fixture__3.videos/episode-1.mp4
+xvla_fresh_w3@004000,bolt_and_nut_to_fixture,4,0.0,n,1200,failed,853.8,905.6,63.987,374,448,,y,/data/evals/xvla_fresh_w3/004000__bolt_and_nut_to_fixture__4.videos/episode-1.mp4
+xvla_fresh_w3@004000,bolt_to_tray,1,93.15,y,341,success,862.4,898.6,18.971,413,111,104,y,/data/evals/xvla_fresh_w3/004000__bolt_to_tray__1.videos/episode-1.mp4
+xvla_fresh_w3@004000,bolt_to_tray,2,0.0,n,1200,failed,986.1,1017.1,74.02,247,120,,n,/data/evals/xvla_fresh_w3/004000__bolt_to_tray__2.videos/episode-1.mp4
+xvla_fresh_w3@004000,bolt_to_tray,3,0.0,n,1200,failed,820.7,851.5,61.59,380,546,,y,/data/evals/xvla_fresh_w3/004000__bolt_to_tray__3.videos/episode-1.mp4
+xvla_fresh_w3@004000,bolt_to_tray,4,0.31,n,1200,failed,998.6,1189.0,76.823,418,88,,y,/data/evals/xvla_fresh_w3/004000__bolt_to_tray__4.videos/episode-1.mp4
+xvla_mix3@006000,bolt_and_nut_to_fixture,1,0.0,n,1200,failed,818.0,896.3,61.902,234,90,,n,/data/evals/xvla_mix3/006000__bolt_and_nut_to_fixture__1.videos/episode-1.mp4
+xvla_mix3@006000,bolt_and_nut_to_fixture,2,0.05,n,1200,failed,787.5,906.7,59.669,179,77,,y,/data/evals/xvla_mix3/006000__bolt_and_nut_to_fixture__2.videos/episode-1.mp4
+xvla_mix3@006000,bolt_and_nut_to_fixture,3,0.0,n,1200,failed,855.1,923.6,64.159,270,114,,y,/data/evals/xvla_mix3/006000__bolt_and_nut_to_fixture__3.videos/episode-1.mp4
+xvla_mix3@006000,bolt_and_nut_to_fixture,4,0.15,n,1200,failed,877.1,906.9,65.202,302,204,,y,/data/evals/xvla_mix3/006000__bolt_and_nut_to_fixture__4.videos/episode-1.mp4
+xvla_mix3@006000,bolt_to_tray,1,0.0,n,1200,failed,983.7,1048.5,74.04,303,261,,n,/data/evals/xvla_mix3/006000__bolt_to_tray__1.videos/episode-1.mp4
+xvla_mix3@006000,bolt_to_tray,2,102.86,y,174,success,742.9,941.7,8.515,269,75,50,y,/data/evals/xvla_mix3/006000__bolt_to_tray__2.videos/episode-1.mp4
+xvla_mix3@006000,bolt_to_tray,3,0.0,n,211,protective_stop,760.8,826.4,10.611,782,78,,n,/data/evals/xvla_mix3/006000__bolt_to_tray__3.videos/episode-1.mp4
+xvla_mix3@006000,bolt_to_tray,4,101.21,y,195,success,850.4,880.0,11.055,355,92,,y,/data/evals/xvla_mix3/006000__bolt_to_tray__4.videos/episode-1.mp4
+xvla_fresh_w3@004000_d4,bolt_and_nut_to_fixture,1,0.0,n,1200,failed,813.1,844.5,61.136,324,84,,n,/data/evals/xvla_fresh_w3/004000_d4__bolt_and_nut_to_fixture__1.videos/episode-1.mp4
+xvla_fresh_w3@004000_d4,bolt_to_tray,1,0.49,n,1200,failed,683.3,713.4,51.145,343,468,,y,/data/evals/xvla_fresh_w3/004000_d4__bolt_to_tray__1.videos/episode-1.mp4
+xvla_fresh_w3@004000_d6,bolt_and_nut_to_fixture,1,0.0,n,1200,failed,824.9,856.2,62.271,320,173,,n,/data/evals/xvla_fresh_w3/004000_d6__bolt_and_nut_to_fixture__1.videos/episode-1.mp4
+xvla_fresh_w3@004000_d6,bolt_to_tray,1,0.26,n,1200,failed,855.0,935.5,64.768,362,197,,y,/data/evals/xvla_fresh_w3/004000_d6__bolt_to_tray__1.videos/episode-1.mp4
