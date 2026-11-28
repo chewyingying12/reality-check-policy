@@ -24,3 +24,5 @@
 - [xvla_mix3__006000__bolt_to_tray__2](xvla_mix3__006000__bolt_to_tray__2.mp4)
 - [xvla_mix3__006000__bolt_to_tray__3](xvla_mix3__006000__bolt_to_tray__3.mp4)
 - [xvla_mix3__006000__bolt_to_tray__4](xvla_mix3__006000__bolt_to_tray__4.mp4)
+- [trackr_preview_bolt_and_nut_710001](trackr_preview_bolt_and_nut_710001.mp4) (Track R preflight, recorded from rec_start)
+- [trackr_preview_bolt_to_tray_700001](trackr_preview_bolt_to_tray_700001.mp4) (Track R preflight, recorded from rec_start)
