@@ -1,68 +1,88 @@
-STATUS 2026-11-28 21:00 GMT
-Run: xvla_mix4 not started (waiting for generation -> rc_mix_w4 -> rc_mix_w4b) | step 0/12000 | sec/step ~1.2 (smoke) | ETA mix4 start ~22:30
-Loss @ step: smoke (420 steps, rc_mix_w3) @400: total 0.053 | joint 0.006 | gripper 0.047
-LR per group @400 (smoke, 420-step schedule): vlm 3.04e-07, soft_prompts 3.04e-06, other 3.04e-06 -> ratio vlm 0.1x by design; others at full LR
-Data: rc_mix_w4 (to build) = rc_mix_w3 + sim5 | episodes w3 5,288 + sim5 ~1,100 | bolt_and_nut successes 388 logged (sim5b 296 + sim5b2 92), still generating | filter kept: w3 90.8%, w4 pending
+STATUS 2026-11-28 23:20 GMT
+Run: xvla_mix4 not started (rc_mix_w4b build running) | step 0/12000 | ETA start ~23:40, first 2k eval ~01:00
+Loss @ step: xvla_rtest (go/no-go test) @350 total 0.041 | joint/gripper split not in the console log
+LR per group @400: reported at 21:00 (vlm 0.1x, soft_prompts 1x, other 1x)
+Data: rc_mix_w4 | episodes 6,699 | bolt_and_nut successes 388 | safety filter kept 89.9% (6,024); compat check: 1 more excluded
+REC: R | ~1,150 planned / 271 recorded in trackr_a (+ trackr_b running) | ~58% recovery | trackr_a 47/48, trackr_b 2/24 shards written | no GPU (CPU) | ETA trackr_b ~00:30
 
-EVAL TABLE (seeds 1-4, runtime fixes on; tcp<=2cm = first step TCP within 2 cm of the expert grasp point of any part):
-| model@step | task | seed | score | finished | steps | end_reason | act p50/p95 ms | peak N | gripper closed at step | tcp<=2cm step | part moved y/n |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| fresh_w3@4000 | tray | 1 | 93.15 | y | 341 | success | 862/899 | 413 | 111 | 104 | y |
-| fresh_w3@4000 | tray | 2 | 0.00 | n | 1200 | timeout | 986/1017 | 247 | 120 | - | n |
-| fresh_w3@4000 | tray | 3 | 0.00 | n | 1200 | timeout | 821/852 | 380 | 546 | - | y |
-| fresh_w3@4000 | tray | 4 | 0.31 | n | 1200 | timeout | 999/1189 | 418 | 88 | - | y |
-| fresh_w3@4000 | bolt_nut | 1 | 0.00 | n | 1200 | timeout | 813/953 | 397 | 68 | 69 | y |
-| fresh_w3@4000 | bolt_nut | 2 | 1.00 | n | 1200 | timeout | 921/1013 | 52 | 68 | - | y |
-| fresh_w3@4000 | bolt_nut | 3 | 0.00 | n | 1200 | timeout | 847/878 | 99 | 68 | - | y |
-| fresh_w3@4000 | bolt_nut | 4 | 0.00 | n | 1200 | timeout | 854/906 | 374 | 448 | - | y |
-| mix3@6000 | tray | 1 | 0.00 | n | 1200 | timeout | 984/1049 | 303 | 261 | - | n |
-| mix3@6000 | tray | 2 | 102.86 | y | 174 | success | 743/942 | 269 | 75 | 50 | y |
-| mix3@6000 | tray | 3 | 0.00 | n | 211 | protective_stop | 761/826 | 782 | 78 | - | n |
-| mix3@6000 | tray | 4 | 101.21 | y | 195 | success | 850/880 | 355 | 92 | - | y |
-| mix3@6000 | bolt_nut | 1 | 0.00 | n | 1200 | timeout | 818/896 | 234 | 90 | - | n |
-| mix3@6000 | bolt_nut | 2 | 0.05 | n | 1200 | timeout | 788/907 | 179 | 77 | - | y |
-| mix3@6000 | bolt_nut | 3 | 0.00 | n | 1200 | timeout | 855/924 | 270 | 114 | - | y |
-| mix3@6000 | bolt_nut | 4 | 0.15 | n | 1200 | timeout | 877/907 | 302 | 204 | - | y |
-| fresh_w3@4000 denoise 6 | tray | 1 | 0.26 | n | 1200 | timeout | 855/936 | 362 | 197 | - | y |
-| fresh_w3@4000 denoise 6 | bolt_nut | 1 | 0.00 | n | 1200 | timeout | 825/856 | 320 | 173 | - | n |
-| fresh_w3@4000 denoise 4 | tray | 1 | 0.49 | n | 1200 | timeout | 683/713 | 343 | 468 | - | y |
-| fresh_w3@4000 denoise 4 | bolt_nut | 1 | 0.00 | n | 1200 | timeout | 813/845 | 324 | 84 | - | n |
+COMPAT (rc_mix_w4):
+| source | episodes | passed | excluded | reason |
+|---|---|---|---|---|
+| event-sim waves 1-3 | 4,026 | 4,025 | 1 | joint jump 1.56 rad/step |
+| event-sim sim4 regrasp | 381 | 381 | 0 | - |
+| real (x5) | 450 | 450 | 0 | - |
+| friend's MuJoCo | 431 | 431 | 0 | - |
+| new expert sim5 | 1,411 | 1,411 | 0 | - |
+
+EVAL TABLE (seeds 1-4, denoise 6, measure mode, runtime fixes on; reopen/held = reopens after an empty close / later closes that held something):
+| model@step | task | seed | score | finished | steps | end_reason | act p50/p95 ms | act max ms | peak N | gripper closed at step | tcp<=2cm step | reopen/held | part moved y/n |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| rtest@000500_d6 | tray | 1 | 0.00 | n | 1200 | failed | 823/858 | 886 | 644 | 86 | – | 3/4 | y |
+| rtest@000500_d6 | tray | 2 | 0.23 | n | 1200 | failed | 800/832 | 933 | 567 | 203 | – | 0/0 | y |
+| rtest@000500_d6 | tray | 3 | 0.52 | n | 1200 | failed | 682/788 | 879 | 506 | 69 | – | 6/4 | y |
+| rtest@000500_d6 | tray | 4 | 77.94 | y | 979 | success | 774/860 | 911 | 458 | 104 | 874 | 0/0 | y |
+| rtest@000500_d6 | bolt_nut | 1 | 0.00 | n | 1200 | failed | 842/928 | 1134 | 408 | 111 | – | 4/2 | n |
+| rtest@000500_d6 | bolt_nut | 2 | 0.00 | n | 1200 | failed | 918/958 | 1002 | 141 | 107 | – | 0/0 | y |
+| rtest@000500_d6 | bolt_nut | 3 | 0.00 | n | 1200 | failed | 714/757 | 822 | 460 | 74 | – | 2/2 | n |
+| rtest@000500_d6 | bolt_nut | 4 | 0.00 | n | 1200 | failed | 701/745 | 812 | 133 | 88 | – | 0/0 | y |
+| fresh_w3@004000_d6 | tray | 1 | 0.66 | n | 1200 | failed | 787/914 | 956 | 372 | 388 | – | 5/2 | y |
+| fresh_w3@004000_d6 | tray | 2 | 0.00 | n | 1200 | failed | 896/1018 | 1050 | 190 | 194 | – | 2/0 | n |
+| fresh_w3@004000_d6 | tray | 3 | 0.00 | n | 1200 | failed | 686/710 | 764 | 408 | 68 | – | 4/0 | y |
+| fresh_w3@004000_d6 | tray | 4 | 0.00 | n | 1200 | failed | 730/922 | 936 | 329 | 259 | – | 1/0 | n |
+| fresh_w3@004000_d6 | bolt_nut | 1 | 0.00 | n | 1200 | failed | 895/1044 | 1203 | 178 | 83 | – | 0/0 | y |
+| fresh_w3@004000_d6 | bolt_nut | 2 | 0.00 | n | 1200 | failed | 936/1042 | 1343 | 365 | 100 | – | 2/0 | y |
+| fresh_w3@004000_d6 | bolt_nut | 3 | 0.00 | n | 1200 | failed | 695/727 | 776 | 438 | 109 | 245 | 0/0 | y |
+| fresh_w3@004000_d6 | bolt_nut | 4 | 0.00 | n | 1200 | failed | 748/853 | 902 | 227 | 92 | 67 | 1/0 | y |
+| mix3@006000_d6 | tray | 1 | 1.85 | n | 1200 | failed | 846/938 | 952 | 334 | 185 | – | 0/0 | y |
+| mix3@006000_d6 | tray | 2 | 102.94 | y | 173 | success | 694/788 | 788 | 225 | 80 | 78 | 0/0 | y |
+| mix3@006000_d6 | tray | 3 | 102.78 | y | 175 | success | 935/955 | 955 | 396 | 77 | 46 | 0/0 | y |
+| mix3@006000_d6 | tray | 4 | 4.22 | n | 1200 | failed | 809/839 | 876 | 669 | 113 | – | 1/0 | y |
+| mix3@006000_d6 | bolt_nut | 1 | 0.00 | n | 1200 | failed | 832/880 | 1005 | 321 | 148 | – | 0/0 | n |
+| mix3@006000_d6 | bolt_nut | 2 | 0.66 | n | 1200 | failed | 853/957 | 991 | 273 | 90 | 60 | 0/0 | y |
+| mix3@006000_d6 | bolt_nut | 3 | 1.58 | n | 681 | protective_stop | 829/922 | 939 | 704 | 193 | 44 | 0/0 | y |
+| mix3@006000_d6 | bolt_nut | 4 | 0.21 | n | 1200 | failed | 776/840 | 964 | 259 | 225 | – | 0/0 | y |
 
 SUMMARY:
-- fresh_w3@4000 (seeds 1-4, default denoise): mean 11.81, 1/8, 0 protective stops, peak 418 N. Current candidate and mix4 start (your decision).
-- mix3@6000 (seeds 1-4): mean 25.53, 2/8, 1 protective stop (tray seed 3, 782 N).
-- Denoise: 4 steps meets p95 <= 900 ms on both tasks (713 / 845 ms); 6 steps does not (936 ms on tray). mix4 evals will use 4.
+- rtest@500 (d6): mean 9.84, successes 1/8, kinematic stops 0, >150 N 6/8, mean peak 415 N, max /act 1134 ms
+- fresh_w3@4000 (d6): mean 0.08, successes 0/8, kinematic stops 0, >150 N 8/8, mean peak 313 N, max /act 1343 ms
+- mix3@6000 (d6): mean 26.78, successes 2/8, kinematic stops 1, >150 N 8/8, mean peak 398 N, max /act 1005 ms
 
-VIDEOS: /data/evals/<run>/<ckpt>__<task>__<seed>.videos/episode-1.mp4, e.g. /data/evals/xvla_fresh_w3/004000__bolt_to_tray__1.videos/episode-1.mp4, /data/evals/xvla_mix3/006000__bolt_to_tray__4.videos/episode-1.mp4; denoise runs: /data/evals/xvla_fresh_w3/004000_d4__bolt_to_tray__1.videos/episode-1.mp4 (and _d6, bolt_and_nut_to_fixture).
+GO/NO-GO (Track R, 500-step test vs fresh_w3@4000, both d6, measure):
+| model | closed before TCP<=2 cm | reopens after empty close | episodes with a held regrasp after reopen | successes | kinematic stops |
+|---|---|---|---|---|---|
+| rtest@500 | 8/8 | 15 | 4/8 | 1/8 | 0 |
+| fresh_w3@4000 | 7/8 | 15 | 1/8 | 0/8 | 0 |
+Decision: GO by the approved rule (regrasp-after-reopen 4/8 vs 1/8, 0 kinematic stops). Close-before-arrival did not drop (8/8 vs 7/8).
 
-VIDEOS (GitHub, 480p, latest checkpoint per model):
-- [xvla_fresh_w3_4000_bolt_and_nut_to_fixture_0](videos/xvla_fresh_w3_4000_bolt_and_nut_to_fixture_0.mp4)
-- [xvla_fresh_w3_4000_bolt_and_nut_to_fixture_1](videos/xvla_fresh_w3_4000_bolt_and_nut_to_fixture_1.mp4)
-- [xvla_fresh_w3_4000_bolt_and_nut_to_fixture_2](videos/xvla_fresh_w3_4000_bolt_and_nut_to_fixture_2.mp4)
-- [xvla_fresh_w3_4000_bolt_and_nut_to_fixture_3](videos/xvla_fresh_w3_4000_bolt_and_nut_to_fixture_3.mp4)
-- [xvla_fresh_w3_4000_bolt_and_nut_to_fixture_4](videos/xvla_fresh_w3_4000_bolt_and_nut_to_fixture_4.mp4)
-- [xvla_fresh_w3_4000_bolt_to_tray_0](videos/xvla_fresh_w3_4000_bolt_to_tray_0.mp4)
-- [xvla_fresh_w3_4000_bolt_to_tray_1](videos/xvla_fresh_w3_4000_bolt_to_tray_1.mp4)
-- [xvla_fresh_w3_4000_bolt_to_tray_2](videos/xvla_fresh_w3_4000_bolt_to_tray_2.mp4)
-- [xvla_fresh_w3_4000_bolt_to_tray_3](videos/xvla_fresh_w3_4000_bolt_to_tray_3.mp4)
-- [xvla_fresh_w3_4000_bolt_to_tray_4](videos/xvla_fresh_w3_4000_bolt_to_tray_4.mp4)
-- [xvla_mix3_6000_bolt_and_nut_to_fixture_0](videos/xvla_mix3_6000_bolt_and_nut_to_fixture_0.mp4)
-- [xvla_mix3_6000_bolt_and_nut_to_fixture_1](videos/xvla_mix3_6000_bolt_and_nut_to_fixture_1.mp4)
-- [xvla_mix3_6000_bolt_and_nut_to_fixture_2](videos/xvla_mix3_6000_bolt_and_nut_to_fixture_2.mp4)
-- [xvla_mix3_6000_bolt_and_nut_to_fixture_3](videos/xvla_mix3_6000_bolt_and_nut_to_fixture_3.mp4)
-- [xvla_mix3_6000_bolt_and_nut_to_fixture_4](videos/xvla_mix3_6000_bolt_and_nut_to_fixture_4.mp4)
-- [xvla_mix3_6000_bolt_to_tray_0](videos/xvla_mix3_6000_bolt_to_tray_0.mp4)
-- [xvla_mix3_6000_bolt_to_tray_1](videos/xvla_mix3_6000_bolt_to_tray_1.mp4)
-- [xvla_mix3_6000_bolt_to_tray_2](videos/xvla_mix3_6000_bolt_to_tray_2.mp4)
-- [xvla_mix3_6000_bolt_to_tray_3](videos/xvla_mix3_6000_bolt_to_tray_3.mp4)
-- [xvla_mix3_6000_bolt_to_tray_4](videos/xvla_mix3_6000_bolt_to_tray_4.mp4)
+LATENCY (>1.2 s spikes): not other jobs (each eval has its own H100; nvidia-smi showed no other process), not the first call (warm-up calls 660-890 ms; the rtest spike was call 73 of 75), not instruction length (same instructions ran 694 vs 936 ms p50 in different containers). The same two bolt_nut episodes rerun with warm-up: max 845/847 ms, 0 calls >1,100 ms. Inside the policy, 97% of each call is model inference with GPU utilisation 0-4% at full clock, so X-VLA inference is CPU/launch-bound and spikes follow host CPU jitter. HTTP overhead is 3 ms.
 
+VIDEOS: /data/evals/xvla_rtest/000500_d6__<task>__<seed>.videos/episode-1.mp4; /data/evals/xvla_fresh_w3/004000_d6__...; /data/evals/xvla_mix3/006000_d6__...
+
+GitHub videos (480p, latest checkpoint per model, default denoise):
+- [xvla_fresh_w3_4000_bolt_and_nut_to_fixture_0.mp4](videos/xvla_fresh_w3_4000_bolt_and_nut_to_fixture_0.mp4)
+- [xvla_fresh_w3_4000_bolt_and_nut_to_fixture_1.mp4](videos/xvla_fresh_w3_4000_bolt_and_nut_to_fixture_1.mp4)
+- [xvla_fresh_w3_4000_bolt_and_nut_to_fixture_2.mp4](videos/xvla_fresh_w3_4000_bolt_and_nut_to_fixture_2.mp4)
+- [xvla_fresh_w3_4000_bolt_and_nut_to_fixture_3.mp4](videos/xvla_fresh_w3_4000_bolt_and_nut_to_fixture_3.mp4)
+- [xvla_fresh_w3_4000_bolt_and_nut_to_fixture_4.mp4](videos/xvla_fresh_w3_4000_bolt_and_nut_to_fixture_4.mp4)
+- [xvla_fresh_w3_4000_bolt_to_tray_0.mp4](videos/xvla_fresh_w3_4000_bolt_to_tray_0.mp4)
+- [xvla_fresh_w3_4000_bolt_to_tray_1.mp4](videos/xvla_fresh_w3_4000_bolt_to_tray_1.mp4)
+- [xvla_fresh_w3_4000_bolt_to_tray_2.mp4](videos/xvla_fresh_w3_4000_bolt_to_tray_2.mp4)
+- [xvla_fresh_w3_4000_bolt_to_tray_3.mp4](videos/xvla_fresh_w3_4000_bolt_to_tray_3.mp4)
+- [xvla_fresh_w3_4000_bolt_to_tray_4.mp4](videos/xvla_fresh_w3_4000_bolt_to_tray_4.mp4)
+- [xvla_mix3_6000_bolt_and_nut_to_fixture_0.mp4](videos/xvla_mix3_6000_bolt_and_nut_to_fixture_0.mp4)
+- [xvla_mix3_6000_bolt_and_nut_to_fixture_1.mp4](videos/xvla_mix3_6000_bolt_and_nut_to_fixture_1.mp4)
+- [xvla_mix3_6000_bolt_and_nut_to_fixture_2.mp4](videos/xvla_mix3_6000_bolt_and_nut_to_fixture_2.mp4)
+- [xvla_mix3_6000_bolt_and_nut_to_fixture_3.mp4](videos/xvla_mix3_6000_bolt_and_nut_to_fixture_3.mp4)
+- [xvla_mix3_6000_bolt_and_nut_to_fixture_4.mp4](videos/xvla_mix3_6000_bolt_and_nut_to_fixture_4.mp4)
+- [xvla_mix3_6000_bolt_to_tray_0.mp4](videos/xvla_mix3_6000_bolt_to_tray_0.mp4)
+- [xvla_mix3_6000_bolt_to_tray_1.mp4](videos/xvla_mix3_6000_bolt_to_tray_1.mp4)
+- [xvla_mix3_6000_bolt_to_tray_2.mp4](videos/xvla_mix3_6000_bolt_to_tray_2.mp4)
+- [xvla_mix3_6000_bolt_to_tray_3.mp4](videos/xvla_mix3_6000_bolt_to_tray_3.mp4)
+- [xvla_mix3_6000_bolt_to_tray_4.mp4](videos/xvla_mix3_6000_bolt_to_tray_4.mp4)
 
 ISSUES:
-- On seeds 1-4 mix3@6000 now leads (25.53 vs 11.81, 2/8 vs 1/8) but has 1 protective stop; mix4 still starts from fresh_w3@4000 unless you say otherwise.
-- Gripper closes before the TCP reaches the part in 14/16 episodes (close at 68-120, TCP within 2 cm only in 3 episodes): the close follows a fixed time, not the part.
-- Denoise 4 on seed 1 tray scored 0.49 vs 93.15 at default (one sample, could be noise); I'll keep 4 for the p95 target and watch scores.
-- Compatibility (w3 + first sim5 shards): 1 episode failing (joint jump 1.56 rad/step) -> mix4 trains on rc_mix_w4b without it.
-- Some generation containers logged tracebacks; Modal retries them, recorded counts keep rising.
+- Current candidate mix3@6000 has 1 kinematic stop on seeds 1-4 at d6 (bolt_nut seed 3, speed:tcp 0.616 m/s).
+- Decision: capture the X-VLA denoise loop in CUDA graphs / torch.compile to cut CPU-bound latency and spikes (needs a runtime code change and a selftest). Yes/no?
+- trackr_b is slow: 2 of 24 shards written so far.
 
-NEXT: generation done ~21:30 -> merge rc_mix_w4 (~40 min) -> safety filter + compat check -> rc_mix_w4b -> start xvla_mix4 ~22:30; first 2k eval (seeds 1-4, denoise 4, videos) ~00:00.
+NEXT: mix4 starts when w4b is built (~23:40); 2k eval ~01:00. GO: build rc_mix_w5 = w4b + Track R (15-20% weight) once trackr_b finishes (~00:30), then 3k-step fine-tune from the best mix4 checkpoint on a separate H100.
