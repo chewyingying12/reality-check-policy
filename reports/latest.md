@@ -35,6 +35,29 @@ SUMMARY:
 
 VIDEOS: /data/evals/<run>/<ckpt>__<task>__<seed>.videos/episode-1.mp4, e.g. /data/evals/xvla_fresh_w3/004000__bolt_to_tray__1.videos/episode-1.mp4, /data/evals/xvla_mix3/006000__bolt_to_tray__4.videos/episode-1.mp4; denoise runs: /data/evals/xvla_fresh_w3/004000_d4__bolt_to_tray__1.videos/episode-1.mp4 (and _d6, bolt_and_nut_to_fixture).
 
+VIDEOS (GitHub, 480p, latest checkpoint per model):
+- [xvla_fresh_w3_4000_bolt_and_nut_to_fixture_0](videos/xvla_fresh_w3_4000_bolt_and_nut_to_fixture_0.mp4)
+- [xvla_fresh_w3_4000_bolt_and_nut_to_fixture_1](videos/xvla_fresh_w3_4000_bolt_and_nut_to_fixture_1.mp4)
+- [xvla_fresh_w3_4000_bolt_and_nut_to_fixture_2](videos/xvla_fresh_w3_4000_bolt_and_nut_to_fixture_2.mp4)
+- [xvla_fresh_w3_4000_bolt_and_nut_to_fixture_3](videos/xvla_fresh_w3_4000_bolt_and_nut_to_fixture_3.mp4)
+- [xvla_fresh_w3_4000_bolt_and_nut_to_fixture_4](videos/xvla_fresh_w3_4000_bolt_and_nut_to_fixture_4.mp4)
+- [xvla_fresh_w3_4000_bolt_to_tray_0](videos/xvla_fresh_w3_4000_bolt_to_tray_0.mp4)
+- [xvla_fresh_w3_4000_bolt_to_tray_1](videos/xvla_fresh_w3_4000_bolt_to_tray_1.mp4)
+- [xvla_fresh_w3_4000_bolt_to_tray_2](videos/xvla_fresh_w3_4000_bolt_to_tray_2.mp4)
+- [xvla_fresh_w3_4000_bolt_to_tray_3](videos/xvla_fresh_w3_4000_bolt_to_tray_3.mp4)
+- [xvla_fresh_w3_4000_bolt_to_tray_4](videos/xvla_fresh_w3_4000_bolt_to_tray_4.mp4)
+- [xvla_mix3_6000_bolt_and_nut_to_fixture_0](videos/xvla_mix3_6000_bolt_and_nut_to_fixture_0.mp4)
+- [xvla_mix3_6000_bolt_and_nut_to_fixture_1](videos/xvla_mix3_6000_bolt_and_nut_to_fixture_1.mp4)
+- [xvla_mix3_6000_bolt_and_nut_to_fixture_2](videos/xvla_mix3_6000_bolt_and_nut_to_fixture_2.mp4)
+- [xvla_mix3_6000_bolt_and_nut_to_fixture_3](videos/xvla_mix3_6000_bolt_and_nut_to_fixture_3.mp4)
+- [xvla_mix3_6000_bolt_and_nut_to_fixture_4](videos/xvla_mix3_6000_bolt_and_nut_to_fixture_4.mp4)
+- [xvla_mix3_6000_bolt_to_tray_0](videos/xvla_mix3_6000_bolt_to_tray_0.mp4)
+- [xvla_mix3_6000_bolt_to_tray_1](videos/xvla_mix3_6000_bolt_to_tray_1.mp4)
+- [xvla_mix3_6000_bolt_to_tray_2](videos/xvla_mix3_6000_bolt_to_tray_2.mp4)
+- [xvla_mix3_6000_bolt_to_tray_3](videos/xvla_mix3_6000_bolt_to_tray_3.mp4)
+- [xvla_mix3_6000_bolt_to_tray_4](videos/xvla_mix3_6000_bolt_to_tray_4.mp4)
+
+
 ISSUES:
 - On seeds 1-4 mix3@6000 now leads (25.53 vs 11.81, 2/8 vs 1/8) but has 1 protective stop; mix4 still starts from fresh_w3@4000 unless you say otherwise.
 - Gripper closes before the TCP reaches the part in 14/16 episodes (close at 68-120, TCP within 2 cm only in 3 episodes): the close follows a fixed time, not the part.
