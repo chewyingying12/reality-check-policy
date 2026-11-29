@@ -8,3 +8,8 @@
 | 02:20 | w5 adds proprio augmentation: state noise 0.1 std, state dropout 20% (replaced by the dataset mean) | Timer habit: the gripper closes at a fixed step regardless of where the TCP is. Takes away the proprio/timing shortcut so the policy relies on vision |
 | 02:20 | Eval-only test: mix3@6000 with 8 executed actions per chunk (seeds 1–4) | More closed-loop grasping at no training cost. 8 actions/call ≈ 105 calls in the 90 s budget ≈ 840 steps; successes finish by about step 350 |
 | 02:20 | Evals: one H100 per checkpoint, episodes in sequence, containers scale down 2 s after a job | No idle containers, under the $80 budget |
+| 02:30 | Lead-cap reruns: mix4@4000 tray s2 0 stops (0.00), mix4@6000 tray s3 **success 93.9, no stop** (was a speed stop), mix3@6000 bolt_nut s3 0 stops (0.00) | The cap removes the speed stops; it stays on |
+| 02:30 | w5 trains on `rc_mix_w5raw` and excludes the 675 unsafe/compat episodes at load time (`--safe-only`) instead of rewriting a filtered copy | Same data, but saves ~80 min of metadata rewriting. Track R = episodes ≥6699 (912 eps), 18% of sampling weight |
+| 02:45 | **Dropped mix4** after 8k (0/8 at 2k, 4k, 6k; 0/6 at 8k so far); no 10k/12k evals | Not improving, and its first closes are still timed rather than visual; saves ~2 H100 evals |
+| 02:45 | **Dropped 8-action chunks** (mix3@6000 n8: tray s1 and s3 hit the 90 s `/act` budget, s2 succeeded) | Twice the calls at ~0.8 s each won't fit in 90 s; 16 stays |
+| 02:45 | w6 also trains on its raw merge with load-time exclusion | Same reason as w5 |
