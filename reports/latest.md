@@ -1,17 +1,20 @@
-# Status 05:50 GMT
+# Overnight summary 07:00 GMT
 
-**Candidate: w1sn@2000** (mix3@6000 + 2k steps on rc_mix_w1 with proprio noise 0.1). Exported offline to `/data/exports/xvla_w1sn_2000_d6`, selftest ALL PASS. **Not uploaded** (needs approval).
+**Recommended candidate: w1sn@2000** (mix3@6000 + 2k steps on rc_mix_w1, proprio noise 0.1). Exported offline to `/data/exports/xvla_w1sn_2000_d6`; selftest ALL PASS. **Not uploaded, not submitted.**
 
-| model@step (measure, denoise 6, warm-up, lead cap) | seeds 1–4 | kinematic stops | >150 N | mean peak | max /act | tray seeds 5–12 | bolt_nut seeds 5–12 |
-|---|---|---|---|---|---|---|---|
-| **w1sn@2000** | 2/8 (26.68) | 0 | 7/8 | 205 N | 1,073 ms | 2/8 (s6, s12) | 0/8 |
-| mix3@6000 (previous) | 2/8 (26.78) | 0 | 8/8 | 398 N | 1,005 ms | 0/5 (s5–9, stopped) | – |
-| w1sn2@2000 | 0/3 tray, stopped | 0 | – | – | – | – | – |
-| w7ft@1000 / @2000 | 0/3 / 0/3 tray, stopped | 0 | – | – | – | – | – |
-| mix3@12000 / @16000 | 1/4 / 0/3 tray, stopped | 0 | – | – | – | – | – |
-| w5ft@1000 | 0/5, stopped | 0 | – | – | – | – | – |
+| measure mode, denoise 6, warm-up, fixed runtime | w1sn@2000 | mix3@6000 (previous) |
+|---|---|---|
+| seeds 1–4 successes | 2/8 (26.68 mean) | 2/8 (26.78) |
+| seeds 1–4 kinematic stops | 0 | 0 (with lead cap) |
+| seeds 1–4 >150 N / mean peak | 7/8 / 205 N | 8/8 / 398 N |
+| tray seeds 5–12 | **2/8** (s6, s12), 0 stops | 0/5 (s5–9), 0 stops |
+| bolt_nut seeds 5–12 | 0/8, **2 speed stops** (s5, s6) at 2 cm cap; 0 stops at 1 cm cap | s5–6: 0/2, 0 stops |
+| reworded seeds 1–4 | tray 1/4; bolt_nut 0/1 so far | not run |
+| max /act over all episodes | 1,073 ms | **1,315 ms** (tray s5) |
 
-Running: w1sn@2000 reworded instructions, then hidden-task proxy (1 H100). Per-episode rows in `eval_results.csv`.
+Pending: w1sn seeds 1–4 at a 1 cm lead cap (~07:35). If it keeps 2/8, the 1 cm cap becomes the runtime default and the export is redone + selftested.
+
+Dropped tonight: mix4 (0/8 at 2–8k), w5 (wrong part), w7 (3–4 cm offsets), w1sn2 (no descent), mix3@12k/16k.
 
 # Overnight decision log (2026-11-29, full autonomy from 02:15 GMT)
 
@@ -52,3 +55,9 @@ Running: w1sn@2000 reworded instructions, then hidden-task proxy (1 H100). Per-e
 | 05:31 | **w1sn@2000 is the new candidate** (not uploaded). Seeds 1–4: 2/8 tie with mix3@6000, wins the tie-break (7/8 vs 8/8 episodes >150 N, 205 vs 398 N mean peak), 0 kinematic stops, max /act 1,073 ms, selftest ALL PASS. Tray seeds 5–12: w1sn 2/8 (s6, s12) vs mix3@6000 0/5 (s5–9) | Meets every acceptance criterion and is ahead on both the tie-break and unseen seeds |
 | 05:31 | Stopped mix3@6000's extended suite after tray s5–9 | It can at best tie w1sn on tray 5–12; saves ~$8 and an H100 for w1sn2 and w1sn's reworded run |
 | 05:50 | **Dropped w1sn2** (w1sn@2000 + 2k, noise 0.15): 0/3 tray incl. s2/s3; eval stopped. [tray s2](frames/xvla_w1sn2_2000_bolt_to_tray_2.jpg): hovers with the jaws straddling the bolt head for 70+ steps, closes beside it, leaves empty | Same "hover, no descent" failure as mix3@12k: extra steps on the same data hurt. w1sn@2000 stays the candidate. No new training tonight; remaining budget goes to w1sn's reworded/hidden-task runs |
+| 06:25 | **w1sn@2000 has 2 kinematic stops on unseen bolt_nut seeds 5 and 6** (speed:tcp 0.612 and 0.657 m/s). [s6 frames](frames/xvla_w1sn_2000_bolt_and_nut_to_fixture_6.jpg): the open gripper drags across the fixture top at z≈2–5 cm for 15 steps, contact force climbs 106→566 N, then it slips off the edge and jumps 4 cm in one step (0.87 m/s). Tray seeds 5–12: 0 stops | Same contact-rebound mechanism as the old mix3 seed-3 stop. The 2 cm lead cap doesn't bound it here |
+| 06:25 | Testing a 1 cm lead cap (`RC_GUARD_LEAD=0.01`) on w1sn bolt_nut seeds 5–6, and running mix3@6000 on the same 2 seeds for a like-for-like check | Less commanded lead should mean less stored contact force at release. If the stops go away, rerun seeds 1–4 at 1 cm to check successes hold before making it the default |
+| 06:25 | Extended rows for w1sn seeds 5–12 added to eval_results.csv; fixed its header (closed_on_part column) and padded the 84 older rows that predate it | The CSV had mixed 22/23-column rows |
+| 06:45 | bolt_nut seeds 5–6 reruns: **w1sn with a 1 cm lead cap: 0 stops** (1.38 and 0.15 pts, peaks 325/597 N); **mix3@6000 (2 cm): 0 stops** (0 pts, 361/224 N). mix3@6000 also had a **1,315 ms /act call** on tray seed 5, over the 1.2 s limit | One rerun each can't separate the cap from sampling noise. Running w1sn seeds 1–4 at 1 cm to check successes hold |
+| 06:45 | Stopped the w1sn hidden-task proxy before it launched; reworded run continues | Spend was $58.49 through 06:00. The 1 cm safety check matters more for the final pick than the proxy number, and both together would push past $80 |
+| 06:55 | Reworded instructions (w1sn@2000): tray 1/4 (s4 only; s2 and s3 pass with the original wording but fail reworded), bolt_nut s1 0. [rw tray s2](frames/xvla_w1sn_2000_rw_bolt_to_tray_2.jpg) "Transfer the bolt into the tray.": goes to the **nut**, closes beside it, carries nothing to the tray | Instruction grounding is fragile to unseen wording. Not fixable tonight; next training round should add more paraphrases on the leader's own data (w5 showed that a big data change breaks grounding) |
