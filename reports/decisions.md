@@ -21,3 +21,5 @@
 | 03:35 | **New run `xvla_w1sn`:** mix3@6000 + 2k steps on rc_mix_w1 with proprio noise 0.1 only | Cheapest test of the timer-habit fix on known-good data (no merge wait). State dropout is left out; it is the most drastic change in w5 |
 | 03:35 | **Eval mix3@12000 and @16000** (seeds 1–4, fixed runtime) | They exist but were never evaluated on the current engine; same data as the leader, no training cost |
 | 03:30 | Stopped the w5@1k eval after 5/8 episodes (0/4 tray, bolt_nut s1 1.4 pts) | It can't tie the leader's 2/8 (both mix3 successes are tray seeds); saves ~$2.5 of H100 time |
+| 03:55 | Stopped the mix3@12000 eval after 3/8 episodes (0/3 tray, failing seeds 2 and 3 that mix3@6000 solves) | It can no longer beat the leader; ties would need 2 bolt_nut successes, which no checkpoint has ever scored. Longer training of mix3 overfits. |
+| 03:55 | w7 merge restarted from scratch after Modal preempted its CPU container at 38/104 (not a data bug; schemas checked identical) | Lands ~04:15; w7 training then starts automatically |
