@@ -67,3 +67,11 @@ xvla_mix4@002000_d6,bolt_to_tray,3,1.01,n,1200,failed,849.2,884.0,63.757,895.8,0
 xvla_mix4@002000_d6,bolt_to_tray,4,0.0,n,1200,failed,761.4,914.8,58.267,990.2,0,325,68,,y,9,0,,,y,/data/evals/xvla_mix4/002000_d6__bolt_to_tray__4.videos/episode-1.mp4
 xvla_mix3@006000_d6_gfix,bolt_and_nut_to_fixture,3,0.0,n,1200,failed,830.0,849.0,62.08,858.8,0,230,127,,y,0,0,856,825,y,/data/evals/xvla_mix3/006000_d6_gfix__bolt_and_nut_to_fixture__3.videos/episode-1.mp4
 xvla_mix4@002000_d6_gfix,bolt_and_nut_to_fixture,2,0.0,n,1200,failed,760.0,863.1,57.476,896.5,0,347,85,,y,0,0,893,869,y,/data/evals/xvla_mix4/002000_d6_gfix__bolt_and_nut_to_fixture__2.videos/episode-1.mp4
+xvla_mix4@004000_d6,bolt_and_nut_to_fixture,1,0.16,n,1200,failed,822.3,851.7,61.864,879.3,0,142,84,,y,5,0,875,858,y,/data/evals/xvla_mix4/004000_d6__bolt_and_nut_to_fixture__1.videos/episode-1.mp4
+xvla_mix4@004000_d6,bolt_and_nut_to_fixture,2,0.0,n,1200,failed,816.6,844.5,61.456,879.9,0,0,52,,y,0,0,877,847,n,/data/evals/xvla_mix4/004000_d6__bolt_and_nut_to_fixture__2.videos/episode-1.mp4
+xvla_mix4@004000_d6,bolt_and_nut_to_fixture,3,0.0,n,1200,failed,824.0,835.5,61.597,841.1,0,116,52,,y,1,0,838,809,y,/data/evals/xvla_mix4/004000_d6__bolt_and_nut_to_fixture__3.videos/episode-1.mp4
+xvla_mix4@004000_d6,bolt_and_nut_to_fixture,4,0.0,n,1200,failed,955.6,1003.4,71.891,1033.6,0,37,74,,y,1,0,1028,981,n,/data/evals/xvla_mix4/004000_d6__bolt_and_nut_to_fixture__4.videos/episode-1.mp4
+xvla_mix4@004000_d6,bolt_to_tray,1,0.0,n,1200,failed,802.8,929.8,60.922,940.5,0,97,82,,y,1,1,937,905,n,/data/evals/xvla_mix4/004000_d6__bolt_to_tray__1.videos/episode-1.mp4
+xvla_mix4@004000_d6,bolt_to_tray,2,0.0,n,1173,protective_stop,941.3,988.9,69.894,1041.4,0,173,83,,y,3,0,1036,998,n,/data/evals/xvla_mix4/004000_d6__bolt_to_tray__2.videos/episode-1.mp4
+xvla_mix4@004000_d6,bolt_to_tray,3,0.0,n,1200,failed,842.0,868.1,63.151,890.3,0,374,56,,y,3,0,885,847,n,/data/evals/xvla_mix4/004000_d6__bolt_to_tray__3.videos/episode-1.mp4
+xvla_mix4@004000_d6,bolt_to_tray,4,0.0,n,1200,failed,889.7,919.7,66.8,928.9,0,43,68,,y,1,19,925,891,y,/data/evals/xvla_mix4/004000_d6__bolt_to_tray__4.videos/episode-1.mp4
