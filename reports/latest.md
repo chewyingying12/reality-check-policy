@@ -9,10 +9,10 @@
 | seeds 1–4 >150 N / mean peak | 7/8 / 205 N | 8/8 / 398 N |
 | tray seeds 5–12 | **2/8** (s6, s12), 0 stops | 0/5 (s5–9), 0 stops |
 | bolt_nut seeds 5–12 | 0/8, **2 speed stops** (s5, s6) at 2 cm cap; 0 stops at 1 cm cap | s5–6: 0/2, 0 stops |
-| reworded seeds 1–4 | tray 1/4; bolt_nut 0/1 so far | not run |
+| reworded seeds 1–4 | tray 1/4; bolt_nut 0/4 | not run |
 | max /act over all episodes | 1,073 ms | **1,315 ms** (tray s5) |
 
-Pending: w1sn seeds 1–4 at a 1 cm lead cap (~07:35). If it keeps 2/8, the 1 cm cap becomes the runtime default and the export is redone + selftested.
+**Update 07:10:** the 1 cm cap scored tray 1/4 and hit a new speed stop (bolt_nut s1), so the 2 cm cap stays. Reworded final: tray 1/4, bolt_nut 0/4. Videos for w1sn@2000 seeds 1–4 are in `videos/`.
 
 Dropped tonight: mix4 (0/8 at 2–8k), w5 (wrong part), w7 (3–4 cm offsets), w1sn2 (no descent), mix3@12k/16k.
 
@@ -61,3 +61,8 @@ Dropped tonight: mix4 (0/8 at 2–8k), w5 (wrong part), w7 (3–4 cm offsets), w
 | 06:45 | bolt_nut seeds 5–6 reruns: **w1sn with a 1 cm lead cap: 0 stops** (1.38 and 0.15 pts, peaks 325/597 N); **mix3@6000 (2 cm): 0 stops** (0 pts, 361/224 N). mix3@6000 also had a **1,315 ms /act call** on tray seed 5, over the 1.2 s limit | One rerun each can't separate the cap from sampling noise. Running w1sn seeds 1–4 at 1 cm to check successes hold |
 | 06:45 | Stopped the w1sn hidden-task proxy before it launched; reworded run continues | Spend was $58.49 through 06:00. The 1 cm safety check matters more for the final pick than the proxy number, and both together would push past $80 |
 | 06:55 | Reworded instructions (w1sn@2000): tray 1/4 (s4 only; s2 and s3 pass with the original wording but fail reworded), bolt_nut s1 0. [rw tray s2](frames/xvla_w1sn_2000_rw_bolt_to_tray_2.jpg) "Transfer the bolt into the tray.": goes to the **nut**, closes beside it, carries nothing to the tray | Instruction grounding is fragile to unseen wording. Not fixable tonight; next training round should add more paraphrases on the leader's own data (w5 showed that a big data change breaks grounding) |
+| 07:00 | 1 cm cap, seeds 1–4 so far: tray s1 fail (also fails at 2 cm), **tray s2 fail** (succeeds at 2 cm). [frames](frames/xvla_w1sn_2000_lead1_bolt_to_tray_2.jpg): jaws straddle the upright bolt head from step 60 to 110 but never descend; late close at step 125 on nothing | The tighter cap may cost descent: labels are measured positions, so less lead means the arm trails the predicted path. Will stop the run after tray s4 and decide on tray only, to save budget |
+| 07:10 | **Keep the 2 cm lead cap.** 1 cm results: tray 1/4 (s4) vs 2/4 at 2 cm, and a new speed stop on bolt_nut s1 (0.608 m/s, step 340), which ran clean at 2 cm. Stopped the run after bolt_nut s1 | 1 cm doesn't prevent the contact-rebound stops and may cost tray successes. The stops look stochastic for both caps |
+| 07:10 | Reworded final: tray 1/4, bolt_nut 0/4, 0 stops, max /act 1,025 ms | Recorded |
+| 07:10 | **Final pick: w1sn@2000 with the 2 cm cap** (export `/data/exports/xvla_w1sn_2000_d6`, selftest ALL PASS). Known risk: contact-rebound speed stops on bolt_nut (2 of 8 unseen seeds). mix3@6000 has the same mechanism (its seed-3 stop) plus a 1,315 ms /act call | Wins on tray seeds 5–12 (2/8 vs 0/5) and the force tie-break; only checkpoint with every /act ≤1.2 s across all runs |
+| 07:10 | All Modal apps stopped. Spend $68.43 from 02:00 to 07:00 (complete hours), ~$70 final | Under the $80 cap |
