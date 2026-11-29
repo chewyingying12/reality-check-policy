@@ -13,3 +13,4 @@
 | 02:45 | **Dropped mix4** after 8k (0/8 at 2k, 4k, 6k; 0/6 at 8k so far); no 10k/12k evals | Not improving, and its first closes are still timed rather than visual; saves ~2 H100 evals |
 | 02:45 | **Dropped 8-action chunks** (mix3@6000 n8: tray s1 and s3 hit the 90 s `/act` budget, s2 succeeded) | Twice the calls at ~0.8 s each won't fit in 90 s; 16 stays |
 | 02:45 | w6 also trains on its raw merge with load-time exclusion | Same reason as w5 |
+| 02:55 | **Resolution check: not changed tonight.** All 3 cameras (wrist included) are 640×360 and are resize-padded to 224×224, so the policy sees 224×126 px. A bolt is ~20 px wide, and a 1 cm offset is a few px | This plausibly limits final-cm precision. Higher input resolution would multiply vision tokens and push `/act` (~0.8 s) past 1.2 s. A centre-cropped wrist view would need new data processing plus a retrain, too much for one night. Noted for after the deadline |
