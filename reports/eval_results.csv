@@ -138,3 +138,12 @@ xvla_w1sn@002000_d6,bolt_to_tray,6,104.43,y,156,success,696.1,725.1,6.994,725.1,
 xvla_w1sn@002000_d6,bolt_to_tray,7,0.0,n,1200,failed,715.2,749.9,53.806,782.1,0,459,91,,y,n,2,0,,,n,/data/evals/xvla_w1sn/002000_d6__bolt_to_tray__7.videos/episode-1.mp4
 xvla_w1sn@002000_d6,bolt_to_tray,8,0.0,n,1200,failed,704.3,749.4,53.52,878.1,0,147,75,,y,n,1,0,,,y,/data/evals/xvla_w1sn/002000_d6__bolt_to_tray__8.videos/episode-1.mp4
 xvla_w1sn@002000_d6,bolt_to_tray,9,0.0,n,1200,failed,709.0,744.2,53.282,766.3,0,393,77,,y,n,5,0,,,n,/data/evals/xvla_w1sn/002000_d6__bolt_to_tray__9.videos/episode-1.mp4
+xvla_mix3@006000_d6,bolt_and_nut_to_fixture,5,0.0,n,1200,failed,793.5,881.0,59.971,928.9,0,361,106,,y,y,0,0,,,y,/data/evals/xvla_mix3/006000_d6__bolt_and_nut_to_fixture__5.videos/episode-1.mp4
+xvla_mix3@006000_d6,bolt_and_nut_to_fixture,6,0.0,n,1200,failed,767.4,867.0,57.697,931.5,0,224,70,,y,y,0,0,,,y,/data/evals/xvla_mix3/006000_d6__bolt_and_nut_to_fixture__6.videos/episode-1.mp4
+xvla_mix3@006000_d6,bolt_to_tray,5,0.0,n,1200,failed,853.8,936.4,64.885,1314.7,1,182,121,,y,n,0,0,,,n,/data/evals/xvla_mix3/006000_d6__bolt_to_tray__5.videos/episode-1.mp4
+xvla_mix3@006000_d6,bolt_to_tray,6,0.0,n,1200,failed,845.4,930.3,64.067,964.0,0,276,55,38,n,n,1,0,,,y,/data/evals/xvla_mix3/006000_d6__bolt_to_tray__6.videos/episode-1.mp4
+xvla_mix3@006000_d6,bolt_to_tray,7,0.0,n,1200,failed,851.1,936.8,64.771,993.9,0,856,189,,y,n,1,0,,,n,/data/evals/xvla_mix3/006000_d6__bolt_to_tray__7.videos/episode-1.mp4
+xvla_mix3@006000_d6,bolt_to_tray,8,0.0,n,1200,failed,847.1,904.7,64.289,974.7,0,254,82,,y,n,0,0,,,n,/data/evals/xvla_mix3/006000_d6__bolt_to_tray__8.videos/episode-1.mp4
+xvla_mix3@006000_d6,bolt_to_tray,9,0.0,n,1200,failed,863.9,935.4,65.396,972.0,0,238,102,,y,n,1,0,,,n,/data/evals/xvla_mix3/006000_d6__bolt_to_tray__9.videos/episode-1.mp4
+xvla_w1sn@002000_d6_lead1,bolt_and_nut_to_fixture,5,1.38,n,1200,failed,708.5,865.8,54.155,948.3,0,325,125,827,y,y,1,1,,,y,/data/evals/xvla_w1sn/002000_d6_lead1__bolt_and_nut_to_fixture__5.videos/episode-1.mp4
+xvla_w1sn@002000_d6_lead1,bolt_and_nut_to_fixture,6,0.15,n,1200,failed,698.3,746.3,52.614,757.5,0,597,98,477,y,y,0,0,,,y,/data/evals/xvla_w1sn/002000_d6_lead1__bolt_and_nut_to_fixture__6.videos/episode-1.mp4
